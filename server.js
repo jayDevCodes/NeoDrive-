@@ -240,6 +240,7 @@ app.post('/api/bookings', (req, res) => {
     return res.status(400).json({ message: 'Return date must be after pickup date, and pickup cannot be in the past.' });
   }
   if (typeof withDriver !== 'boolean') return res.status(400).json({ message: 'Please choose whether you need a driver.' });
+  if (withDriver && !car.driverAvailable) return res.status(400).json({ message: 'A driver is not available for this car.' });
 
   const booking = {
     id: 'ND-' + Date.now().toString(36).toUpperCase(),
