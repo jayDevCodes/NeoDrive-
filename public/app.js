@@ -172,6 +172,12 @@ function selectCar(id) {
   const car = state.allCars.find((item) => item.id === id);
   if (!car) return;
   state.selectedCar = car;
+  if (car.city !== state.city) {
+    state.city = car.city;
+    state.cityIndex = Math.max(0, state.cities.indexOf(car.city));
+    renderCity();
+    loadCars();
+  }
   renderDetails();
   if (window.matchMedia('(max-width: 720px)').matches) {
     $('#car-details').scrollIntoView({ behavior: 'smooth', block: 'start' });
