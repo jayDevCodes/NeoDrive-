@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#151515">
+  <meta name="description" content="Find your next drive with NeoDrive. Explore available cars, compare details and request a rental booking.">
+  <title>NeoDrive — Find your next drive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+  <div class="backdrop-grid"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="NeoDrive home"><span class="brand-mark">N<span>•</span></span><span>NEO<span>DRIVE</span></span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a class="active" href="#available-cars">Explore cars</a>
+      <a href="#weekly-offers">Weekly offers</a>
+      <a href="#car-details">Car details</a>
+    </nav>
+    <div class="header-actions">
+      <span class="header-city"><i></i> Casablanca</span>
+      <button id="headerFavorites" class="header-fav" aria-label="Open favourite cars">♡</button>
+      <button id="headerBookings" class="header-user" aria-label="My bookings">♙</button>
+    </div>
+  </header>
+
+  <main class="showcase">
+    <section class="phone phone-welcome" aria-label="NeoDrive welcome">
+      <div class="phone-shell welcome-shell">
+        <div class="phone-screen welcome-screen">
+          <div class="welcome-image">
+            <div class="welcome-image-overlay"></div>
+            <div class="welcome-status"><span>9:41</span><span>▮ ◔ ▰</span></div>
+            <span class="welcome-kicker">THE CITY IS YOURS</span>
+            <div class="welcome-headline">DRIVE<br><span>YOUR</span><br>STORY<span class="lime-dot">.</span></div>
+            <div class="welcome-bottom-note"><i></i> YOUR JOURNEY STARTS HERE</div>
+          </div>
+          <div class="welcome-actions">
+            <div class="welcome-progress"><i class="active"></i><i></i><i></i><i></i><i></i></div>
+            <p>Find the ride that<br>moves <em>you.</em></p>
+            <span class="welcome-subtitle">Premium drives. Flexible plans.<br>Unforgettable roads.</span>
+            <button class="primary-button" id="getStarted">Get Started <span>↗</span></button>
+            <button class="outline-button" id="continueEmail">Continue With Email</button>
+            <small>By continuing you agree to our terms<br>of service and Privacy policy</small>
+          </div>
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="phone phone-dashboard" aria-label="Available cars">
+      <div class="phone-shell dashboard-shell">
+        <div class="phone-screen dashboard-screen">
+          <div class="dashboard-header">
+            <div class="status-row"><span>9:41</span><span>▮ ◔ ▰</span></div>
+            <div class="city-row">
+              <button class="round-arrow" id="previousCity" aria-label="Previous city">|‹</button>
+              <button class="city-select" id="citySelect"><span>⌖</span> <b id="currentCity">Casablanca</b> <i>⌄</i></button>
+              <button class="round-arrow" id="nextCity" aria-label="Next city">›|</button>
+            </div>
+            <div class="driver-toggle">
+              <span>Book With a Driver</span>
+              <label class="switch"><input type="checkbox" id="driverToggle"><span class="switch-slider"></span></label>
+            </div>
+          </div>
+
+          <div class="dashboard-scroll">
+            <form class="car-search" id="carSearch">
+              <span>⌕</span><input id="searchInput" type="search" placeholder="Search your next ride..." aria-label="Search cars"><button type="button" id="clearSearch" aria-label="Clear search">×</button>
+            </form>
+
+            <section class="available-section" id="available-cars">
+              <div class="section-heading"><h2><i></i>Available Cars</h2><button id="viewAllCars">View all <span>›</span></button></div>
+              <div class="car-type-tabs" id="carTypeTabs">
+                <button class="type-chip active" data-type="All">All</button>
+                <button class="type-chip" data-type="Electric">Electric</button>
+                <button class="type-chip" data-type="City Car">City</button>
+                <button class="type-chip" data-type="Sports">Sports</button>
+              </div>
+              <div class="available-track" id="availableTrack" aria-live="polite">
+                <div class="car-skeleton"></div><div class="car-skeleton"></div>
+              </div>
+              <div class="carousel-dots"><i class="active"></i><i></i><i></i></div>
+            </section>
+
+            <section class="weekly-section" id="weekly-offers">
+              <div class="section-heading"><h2><i></i>Weekly Offer</h2><button id="viewOffers">See all <span>›</span></button></div>
+              <div class="offer-list" id="offerList">
+                <div class="offer-skeleton"></div>
+              </div>
+            </section>
+          </div>
+
+          <nav class="bottom-nav" aria-label="App navigation">
+            <button class="nav-item" data-nav="favorites" aria-label="Favourites"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.5-8.8 11-8.8 11s-8.8-5.5-8.8-11a4.8 4.8 0 0 1 8.8-2.4 4.8 4.8 0 0 1 8.8 2.4Z"/></svg></button>
+            <button class="nav-item" data-nav="search" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg></button>
+            <button class="nav-item active" data-nav="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1v-9Z"/></svg></button>
+            <button class="nav-item" data-nav="bookings" aria-label="Bookings"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.5 12.5a2 2 0 0 0 2 1.5h8.8a2 2 0 0 0 1.9-1.4L22 9H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg></button>
+            <button class="nav-item" data-nav="profile" aria-label="Profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
+          </nav>
+          <div class="home-indicator dashboard-indicator"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="phone phone-details" id="car-details" aria-label="Car details">
+      <div class="phone-shell details-shell">
+        <div class="phone-screen details-screen">
+          <div class="details-header">
+            <div class="status-row"><span>9:41</span><span>▮ ◔ ▰</span></div>
+            <div class="details-nav">
+              <button class="round-arrow" id="backToCars" aria-label="Back to cars">|‹</button>
+              <h2>Car Details</h2>
+              <button class="round-arrow" id="nextCar" aria-label="Next car">›|</button>
+            </div>
+          </div>
+          <div class="details-scroll">
+            <div class="detail-visual">
+              <div class="detail-glow"></div>
+              <img id="detailImage" src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=90" alt="Peugeot E208">
+              <button class="detail-star" id="favoriteDetail" aria-label="Add to favourites">☆</button>
+            </div>
+            <div class="detail-car-title"><h1 id="detailName">Peugeot E208</h1><strong id="detailPrice">$25,128</strong></div>
+            <section class="detail-section">
+              <div class="detail-label"><i></i>Overview</div>
+              <div class="overview-box"><p id="detailDescription">The engine power of 100 kW (136 hp) helps to ensure a wonderful driving experience on the road in a quiet and comfortable cocoon...</p><button id="readMore">Read More</button></div>
+            </section>
+            <section class="detail-section specs-section">
+              <div class="detail-label"><i></i>Specification</div>
+              <div class="spec-grid">
+                <div class="spec-item"><span class="spec-icon">◉</span><b id="detailRange">380 Km</b><small>Range</small></div>
+                <div class="spec-item"><span class="spec-icon">♙</span><b id="detailSeats">5 Seats</b><small>Capacity</small></div>
+                <div class="spec-item"><span class="spec-icon">ϟ</span><b id="detailBattery">50.0 kWh</b><small>Energy</small></div>
+              </div>
+              <div class="spec-extra"><span id="detailTransmission">Automatic</span><span id="detailFuel">Electric</span><span id="detailRating">★ 4.5</span></div>
+            </section>
+            <div class="detail-dots"><i class="active"></i><i></i><i></i></div>
+            <button class="book-now" id="bookNow">Book Now <span>↗</span></button>
+            <p class="booking-note">Flexible plans · Secure booking request</p>
+          </div>
+          <nav class="bottom-nav details-bottom-nav" aria-label="App navigation">
+            <button class="nav-item active" data-nav="favorites" aria-label="Favourites"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.5-8.8 11-8.8 11s-8.8-5.5-8.8-11a4.8 4.8 0 0 1 8.8-2.4 4.8 4.8 0 0 1 8.8 2.4Z"/></svg></button>
+            <button class="nav-item" data-nav="search" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg></button>
+            <button class="nav-item" data-nav="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1v-9Z"/></svg></button>
+            <button class="nav-item" data-nav="bookings" aria-label="Bookings"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.5 12.5a2 2 0 0 0 2 1.5h8.8a2 2 0 0 0 1.9-1.4L22 9H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg></button>
+            <button class="nav-item" data-nav="profile" aria-label="Profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
+          </nav>
+          <div class="home-indicator details-indicator"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>© 2026 NEODRIVE</span><span>Every road has a story.</span><a href="#">Back to top ↑</a></footer>
+
+  <div class="modal-backdrop" id="bookingModal" hidden>
+    <section class="booking-modal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+      <div class="modal-heading"><div><span class="eyebrow">YOUR NEXT DRIVE</span><h2 id="bookingTitle">Request a booking</h2></div><button class="modal-close" data-close="bookingModal" aria-label="Close">×</button></div>
+      <div class="modal-car"><img id="modalCarImage" src="" alt=""><div><strong id="modalCarName">Peugeot E208</strong><span id="modalCarPrice">$25,128 · Casablanca</span></div></div>
+      <form id="bookingForm">
+        <label>Your name<input name="name" type="text" placeholder="Enter your name" required minlength="2"></label>
+        <label>Email address<input name="email" type="email" placeholder="you@example.com" required></label>
+        <div class="date-row"><label>Pickup date<input type="date" name="pickupDate" required></label><label>Return date<input type="date" name="returnDate" required></label></div>
+        <label class="driver-check"><input type="checkbox" name="withDriver" id="bookingDriver"> Include a driver</label>
+        <p class="booking-city" id="bookingCity">Pickup city: Casablanca</p>
+        <button class="book-now modal-submit" type="submit">Send Booking Request <span>↗</span></button>
+        <p class="form-message" id="bookingMessage" aria-live="polite"></p>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="emailModal" hidden>
+    <section class="booking-modal email-modal" role="dialog" aria-modal="true" aria-labelledby="emailTitle">
+      <div class="modal-heading"><div><span class="eyebrow">WELCOME TO NEODRIVE</span><h2 id="emailTitle">Continue with email</h2></div><button class="modal-close" data-close="emailModal" aria-label="Close">×</button></div>
+      <form id="emailForm">
+        <label>Email address<input type="email" name="email" placeholder="you@example.com" required></label>
+        <button class="book-now modal-submit" type="submit">Continue <span>↗</span></button>
+        <p class="form-message" id="emailMessage" aria-live="polite"></p>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="listModal" hidden>
+    <section class="booking-modal list-modal" role="dialog" aria-modal="true" aria-labelledby="listTitle">
+      <div class="modal-heading"><div><span class="eyebrow">YOUR GARAGE</span><h2 id="listTitle">My NeoDrive</h2></div><button class="modal-close" data-close="listModal" aria-label="Close">×</button></div>
+      <div id="listContent"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
